@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinW 聪明钱 - Ad 1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+
+  .phone-frame {
+    width: 393px;
+    height: 852px;
+    background: #000;
+    border-radius: 48px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 80px rgba(0,255,120,0.15), 0 40px 80px rgba(0,0,0,0.8);
+    border: 2px solid #1a1a1a;
+  }
+
+  .ad-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #04070f;
+  }
+
+  /* Animated background grid */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,120,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,120,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 8s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(40px); }
+  }
+
+  /* Scene management */
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    padding: 40px 28px;
+  }
+  .scene.active { opacity: 1; }
+
+  /* Scene 1 - Problem */
+  .scene-1 { background: linear-gradient(180deg, #04070f 0%, #0a0f1a 100%); }
+
+  .scene-1 .eyebrow {
+    font-size: 14px;
+    color: #888;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .scene-1 .pain-text {
+    font-size: 26px;
+    color: #fff;
+    text-align: center;
+    line-height: 1.4;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .scene-1 .pain-text em {
+    font-style: normal;
+    color: #ff4455;
+  }
+
+  .pain-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  .pain-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,68,85,0.08);
+    border: 1px solid rgba(255,68,85,0.2);
+    border-radius: 12px;
+    padding: 14px 16px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.4s ease;
+  }
+  .pain-step.show { opacity: 1; transform: translateX(0); }
+
+  .pain-step .num {
+    width: 28px; height: 28px;
+    background: rgba(255,68,85,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #ff4455;
+    flex-shrink: 0;
+  }
+
+  .pain-step .txt { font-size: 14px; color: #ccc; line-height: 1.4; }
+  .pain-step .txt strong { color: #fff; display: block; font-size: 15px; }
+
+  /* Scene 2 - Product Reveal */
+  .scene-2 { background: linear-gradient(180deg, #000a05 0%, #001a0a 100%); }
+
+  .logo-area {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 32px;
+  }
+  .logo-badge {
+    background: #00ff78;
+    color: #000;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+  }
+  .logo-name {
+    font-size: 18px;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .product-name {
+    font-family: 'Bebas Neue', 'Noto Sans SC', sans-serif;
+    font-size: 72px;
+    color: #00ff78;
+    letter-spacing: 2px;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 8px;
+    text-shadow: 0 0 40px rgba(0,255,120,0.4);
+  }
+
+  .product-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .stat-row {
+    display: flex; gap: 12px; width: 100%; margin-bottom: 40px;
+  }
+
+  .stat-card {
+    flex: 1;
+    background: rgba(0,255,120,0.06);
+    border: 1px solid rgba(0,255,120,0.2);
+    border-radius: 16px;
+    padding: 18px 12px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+  .stat-card.show { opacity: 1; transform: translateY(0); }
+
+  .stat-card .s-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: #00ff78;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-card .s-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+  }
+
+  /* Scene 3 - Key Benefits */
+  .scene-3 { background: linear-gradient(180deg, #04070f 0%, #000d1a 100%); }
+
+  .scene-3 .headline {
+    font-family: 'Bebas Neue', 'Noto Sans SC', sans-serif;
+    font-size: 58px;
+    color: #fff;
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .scene-3 .headline span { color: #00ff78; }
+
+  .scene-3 .sub-headline {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .benefit-list { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+
+  .benefit-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.5s ease;
+  }
+  .benefit-item.show { opacity: 1; transform: translateY(0); }
+
+  .benefit-item.b1 { background: rgba(0,255,120,0.07); border: 1px solid rgba(0,255,120,0.2); }
+  .benefit-item.b2 { background: rgba(255,200,0,0.07); border: 1px solid rgba(255,200,0,0.2); }
+  .benefit-item.b3 { background: rgba(0,180,255,0.07); border: 1px solid rgba(0,180,255,0.2); }
+
+  .benefit-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+
+  .benefit-content .b-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .benefit-content .b-title.c-green { color: #00ff78; }
+  .benefit-content .b-title.c-yellow { color: #ffc800; }
+  .benefit-content .b-title.c-blue { color: #00b4ff; }
+
+  .benefit-content .b-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* Scene 4 - CTA / Zero fee */
+  .scene-4 { background: #00ff78; justify-content: center; }
+
+  .zero-fee-hero {
+    text-align: center;
+  }
+
+  .zero-label {
+    font-size: 14px;
+    color: rgba(0,0,0,0.5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .zero-big {
+    font-family: 'Bebas Neue', 'Noto Sans SC', sans-serif;
+    font-size: 120px;
+    color: #000;
+    line-height: 0.85;
+    margin-bottom: 0;
+  }
+
+  .zero-sub {
+    font-family: 'Bebas Neue', 'Noto Sans SC', sans-serif;
+    font-size: 44px;
+    color: rgba(0,0,0,0.85);
+    margin-bottom: 32px;
+    letter-spacing: 2px;
+  }
+
+  .divider {
+    width: 60px; height: 3px;
+    background: rgba(0,0,0,0.2);
+    margin: 0 auto 32px;
+    border-radius: 2px;
+  }
+
+  .earnings-flex {
+    display: flex; gap: 20px; justify-content: center;
+    margin-bottom: 36px;
+  }
+
+  .earn-box {
+    text-align: center;
+  }
+  .earn-box .e-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: #000;
+    line-height: 1;
+  }
+  .earn-box .e-lbl {
+    font-size: 12px;
+    color: rgba(0,0,0,0.5);
+    margin-top: 2px;
+  }
+
+  .cta-btn {
+    display: block;
+    background: #000;
+    color: #00ff78;
+    font-size: 18px;
+    font-weight: 900;
+    padding: 18px 48px;
+    border-radius: 14px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    margin: 0 auto;
+  }
+
+  .coinw-footer {
+    font-size: 13px;
+    color: rgba(0,0,0,0.4);
+    margin-top: 20px;
+    letter-spacing: 2px;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px;
+    background: #00ff78;
+    width: 0%;
+    transition: width 0.1s linear;
+    z-index: 100;
+  }
+
+  /* Scene dots */
+  .scene-dots {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 6px;
+    z-index: 100;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.25);
+    transition: all 0.3s ease;
+  }
+  .dot.active {
+    width: 24px;
+    background: #00ff78;
+  }
+
+  /* Whale illustration for scene 2 */
+  .whale-gfx {
+    position: absolute;
+    bottom: -20px;
+    right: -40px;
+    width: 220px;
+    height: 220px;
+    opacity: 0.06;
+    font-size: 180px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ff78, transparent);
+    opacity: 0.4;
+    animation: scan 3s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes scan {
+    0% { top: 0%; }
+    100% { top: 100%; }
+  }
+
+  /* Flicker for numbers */
+  @keyframes countUp {
+    0% { opacity: 0; transform: scale(0.8); }
+    60% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .count-anim { animation: countUp 0.6s ease forwards; }
+
+  /* Pulse ring */
+  .pulse-ring {
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,255,120,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease infinite;
+    pointer-events: none;
+  }
+  .pulse-ring:nth-child(2) { animation-delay: 1.3s; }
+  .pulse-ring:nth-child(3) { animation-delay: 2.6s; }
+  @keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.6; }
+    100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="ad-container">
+    <div class="bg-grid"></div>
+    <div class="scan-line"></div>
+
+    <!-- Scene dots -->
+    <div class="scene-dots">
+      <div class="dot active" id="d0"></div>
+      <div class="dot" id="d1"></div>
+      <div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div>
+    </div>
+
+    <!-- SCENE 1: Problem -->
+    <div class="scene scene-1 active" id="s0">
+      <div class="eyebrow">传统跟单 的痛点</div>
+      <div class="pain-text">
+        你在手动追<em>巨鲸</em><br>永远慢一步
+      </div>
+      <div class="pain-flow">
+        <div class="pain-step" id="p1">
+          <div class="num">1</div>
+          <div class="txt"><strong>去第三方网站查巨鲸数据</strong>Hyperliquid 等平台单独查看</div>
+        </div>
+        <div class="pain-step" id="p2">
+          <div class="num">2</div>
+          <div class="txt"><strong>手动回交易所下单</strong>切换 App，容易错过时机</div>
+        </div>
+        <div class="pain-step" id="p3">
+          <div class="num">3</div>
+          <div class="txt"><strong>跟带单员还要付分润</strong>收益被抽成，亏了自己扛</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 2: Product Reveal -->
+    <div class="scene scene-2" id="s1">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="logo-area">
+        <div class="logo-badge">CoinW</div>
+        <div class="logo-name">链上聪明钱</div>
+      </div>
+      <div class="product-name">SMART<br>MONEY</div>
+      <div class="product-sub">链上巨鲸 · 一键跟单</div>
+      <div class="stat-row">
+        <div class="stat-card" id="sc1">
+          <div class="s-num">+2748%</div>
+          <div class="s-label">巨鲸最高收益率</div>
+        </div>
+        <div class="stat-card" id="sc2">
+          <div class="s-num">0%</div>
+          <div class="s-label">跟单分润费用</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 3: Benefits -->
+    <div class="scene scene-3" id="s2">
+      <div class="headline">三大<span>核心</span><br>优势</div>
+      <div class="sub-headline">同类产品做不到的</div>
+      <div class="benefit-list">
+        <div class="benefit-item b1" id="b1">
+          <div class="benefit-icon">🐋</div>
+          <div class="benefit-content">
+            <div class="b-title c-green">直连链上巨鲸</div>
+            <div class="b-desc">无需去第三方，CoinW 直接展示链上巨鲸持仓与交易</div>
+          </div>
+        </div>
+        <div class="benefit-item b2" id="b2">
+          <div class="benefit-icon">⚡</div>
+          <div class="benefit-content">
+            <div class="b-title c-yellow">一键跟单，秒级响应</div>
+            <div class="b-desc">巨鲸开单你即跟单，复制相同收益率，不差分毫</div>
+          </div>
+        </div>
+        <div class="benefit-item b3" id="b3">
+          <div class="benefit-icon">💰</div>
+          <div class="benefit-content">
+            <div class="b-title c-blue">收益 100% 归你</div>
+            <div class="b-desc">0 分润，无隐藏费用，赚多少都是自己的</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 4: CTA -->
+    <div class="scene scene-4" id="s3">
+      <div class="zero-fee-hero">
+        <div class="zero-label">跟单分润</div>
+        <div class="zero-big">0</div>
+        <div class="zero-sub">分润费用</div>
+        <div class="divider"></div>
+        <div class="earnings-flex">
+          <div class="earn-box">
+            <div class="e-num">+2748%</div>
+            <div class="e-lbl">最高收益率</div>
+          </div>
+          <div style="width:1px;background:rgba(0,0,0,0.15);"></div>
+          <div class="earn-box">
+            <div class="e-num">100%</div>
+            <div class="e-lbl">收益归自己</div>
+          </div>
+        </div>
+        <div class="cta-btn">立即跟单 →</div>
+        <div class="coinw-footer">coinw.com · 链上聪明钱</div>
+      </div>
+    </div>
+
+    <div class="progress-bar" id="progress"></div>
+  </div>
+</div>
+
+<script>
+  const scenes = ['s0','s1','s2','s3'];
+  const dots = ['d0','d1','d2','d3'];
+  let current = 0;
+  let timer = null;
+  let startTime = null;
+  const DURATION = 3500;
+
+  function showScene(idx) {
+    scenes.forEach((s,i) => {
+      document.getElementById(s).classList.toggle('active', i === idx);
+      document.getElementById(dots[i]).classList.toggle('active', i === idx);
+    });
+    current = idx;
+    startTime = Date.now();
+    animateScene(idx);
+    clearInterval(timer);
+    animateProgress();
+  }
+
+  function animateProgress() {
+    const prog = document.getElementById('progress');
+    const tick = () => {
+      const elapsed = Date.now() - startTime;
+      const pct = Math.min((elapsed / DURATION) * 100, 100);
+      prog.style.width = pct + '%';
+      if (pct < 100) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function animateScene(idx) {
+    if (idx === 0) {
+      setTimeout(() => document.getElementById('p1').classList.add('show'), 100);
+      setTimeout(() => document.getElementById('p2').classList.add('show'), 500);
+      setTimeout(() => document.getElementById('p3').classList.add('show'), 900);
+    }
+    if (idx === 1) {
+      setTimeout(() => { document.getElementById('sc1').classList.add('show'); }, 200);
+      setTimeout(() => { document.getElementById('sc2').classList.add('show'); }, 500);
+    }
+    if (idx === 2) {
+      setTimeout(() => document.getElementById('b1').classList.add('show'), 100);
+      setTimeout(() => document.getElementById('b2').classList.add('show'), 400);
+      setTimeout(() => document.getElementById('b3').classList.add('show'), 700);
+    }
+  }
+
+  function nextScene() {
+    const next = (current + 1) % scenes.length;
+    showScene(next);
+  }
+
+  // Auto advance
+  setInterval(nextScene, DURATION);
+  animateScene(0);
+  startTime = Date.now();
+  animateProgress();
+
+  // Click to advance
+  document.querySelector('.phone-frame').addEventListener('click', () => {
+    nextScene();
+  });
+</script>
+
+</body>
+</html>
